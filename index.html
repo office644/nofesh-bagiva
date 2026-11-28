@@ -198,8 +198,8 @@ section{padding-block:clamp(64px,9vw,120px)}
 @media (max-width:520px){.attr-grid{grid-template-columns:1fr}.attr.big{grid-column:auto}}
 
 /* reviews */
-.reviews{background:var(--brass-soft)}
-.rvA{background:var(--paper);border-radius:28px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.reviews{background:var(--stone)}
+.rvA{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
 .rv-side{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
 .score{display:flex;align-items:center;gap:14px}
 .score b{font-family:var(--display);font-weight:400;font-size:84px;line-height:.8}
@@ -208,8 +208,8 @@ section{padding-block:clamp(64px,9vw,120px)}
 .spot{display:grid;min-height:260px;align-items:center}
 .slide{grid-area:1/1;display:flex;flex-direction:column;gap:22px;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s;pointer-events:none}
 .slide.on{opacity:1;transform:none;pointer-events:auto}
-.slide::before{content:"״";font-family:var(--display);font-size:150px;line-height:.4;color:var(--gold,#D2B172);height:40px}
-.slide p{font-family:var(--display);font-size:clamp(28px,3.2vw,42px);line-height:1.12;margin:0;overflow-wrap:anywhere}
+.slide::before{content:"״";font-family:var(--display);font-size:110px;line-height:.4;color:var(--gold,#D2B172);height:40px}
+.slide p{font-family:var(--display);font-size:clamp(22px,2.1vw,28px);line-height:1.25;margin:0;overflow-wrap:anywhere}
 .who{display:flex;align-items:center;gap:12px}.who b{display:block}.who span{color:var(--ink-2);font-size:14px}
 .ini{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:28px;background:#D2B172;color:#141C17;flex:none}
 .rv-dots{display:flex;gap:8px}.rv-dots button{width:30px;height:4px;border-radius:4px;border:0;background:var(--line);cursor:pointer;padding:0}.rv-dots button.on{background:var(--brass)}
