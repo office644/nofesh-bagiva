@@ -201,7 +201,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .reviews{background:var(--brass-soft)}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .rv{background:var(--paper);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.rv q{font-family:var(--display);font-size:34px;line-height:1.05;quotes:"״" "״";overflow-wrap:anywhere}
+.rv q{font-family:var(--display);font-size:27px;line-height:1.15;quotes:"״" "״";overflow-wrap:anywhere}
 .rv .stars{color:var(--brass);letter-spacing:3px;font-size:15px}
 .rv footer{display:flex;justify-content:space-between;gap:10px;color:var(--ink-2);font-size:14px;margin-top:auto}
 .rv-empty{color:var(--ink-2)}
@@ -623,9 +623,9 @@ function waText(d){return `שלום ברוריה, אשמח לבדוק זמינו
 
 const WA='972535748214';
 const REVIEWS=[
- {name:'שירה נוימן',text:'היה ממש וווואאווו!! שבת מושלמת!!!!',stars:5,src:'מאי 2026'},
- {name:'aya',text:'היה מדהים! הרבה יותר יפה מהתמונות…',stars:5,src:'מאי 2026'},
- {name:'רותי',text:'היינו ונהנו מאוד מאוד!',stars:5,src:'אפריל 2026'},
+ {name:'שירה נוימן',text:'היה ממש וווואאווו!! הכל יפה ונקי, ממש חשיבה על כל הפרטים הקטנים. כל כך נהננו גם עם המשחקים בחוץ. בקיצור, שבת מושלמת!!!!',stars:5,src:'מאי 2026'},
+ {name:'aya',text:'היה מדהים! הוילה ענקית, מרווחת, נקיה, משופצת ברמה גבוה, מאובזרת ומטופחת הרבה יותר יפה מהתמונות… היה מפנק בטירוף, נהנינו עד הגג!!!!!! מומלץ בחום!!!! תודה על הכל!',stars:5,src:'מאי 2026'},
+ {name:'רותי',text:'היינו ונהנו מאוד מאוד! תודה רבה לך ברוריה, היית מאוד אדיבה ודאגת לנו לכל מה שהיינו צריכים. האוירה מדהימה והחדרים מהממים. ממליצה בחום!!',stars:5,src:'אפריל 2026'},
 ];
 $('#rvGrid').innerHTML=REVIEWS.map(r=>`<article class="rv"><div class="stars">${'★'.repeat(r.stars)}</div><q>${esc(r.text)}</q><footer><span>${esc(r.name)}</span><span>${esc(r.src)}</span></footer></article>`).join('');
 const openWa=txt=>{const u=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;const w=window.open(u,'_blank','noopener');if(!w)location.href=u;return u};
