@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הגרלה: לילה חינם · נופש בגבעה</title>
+<meta name="description" content="הרשמה להגרלת לילה חינם בנופש בגבעה, וילת נופש יוקרתית באשקלון.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="הגרלה: לילה חינם בנופש בגבעה">
+<meta property="og:image" content="https://office644.github.io/nofesh-bagiva/img/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root{--stone:#F1F0EC;--paper:#FBFAF7;--ink:#1C2620;--ink-2:#4E5A52;--line:#DCD9D0;--brass:#9C7A3C;--gold:#D2B172;
+--display:"Karantina","Assistant",system-ui,sans-serif;--body:"Assistant",system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.logo{display:flex;justify-content:center;margin-bottom:18px}
+.logo img{width:130px;height:auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.hero{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.band{background:var(--ink);color:#ECE7DC;text-align:center;padding:22px 20px}
+.band small{color:var(--gold);letter-spacing:.2em;font-weight:700;font-size:13px}
+.band h1{font-family:var(--display);font-weight:400;font-size:52px;line-height:1;margin:6px 0 4px}
+.band p{margin:0;color:#B9C0B7;font-size:16px}
+form{padding:24px;display:grid;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:var(--ink-2)}
+input{font:16px var(--body);color:var(--ink);background:var(--stone);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%}
+input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(156,122,60,.2)}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:15px;color:var(--ink)}
+.check input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--ink)}
+button{border:0;cursor:pointer;font:700 17px var(--body);padding:15px;border-radius:999px;background:var(--ink);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.msg{margin:0;font-weight:700;color:var(--brass);text-align:center}
+.done{padding:34px 24px;text-align:center}
+.done h2{font-family:var(--display);font-weight:400;font-size:48px;margin:0 0 8px}
+.done a{color:var(--ink);font-weight:700}
+.fine{font-size:13px;color:var(--ink-2);text-align:center;margin-top:18px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><a href="./"><img src="brand/logo-on-white.png" alt="נופש בגבעה · נופש ברמה אחרת"></a></div>
+  <div class="card">
+    <img class="hero" src="img/yard-wide.jpg" alt="החצר של נופש בגבעה בערב">
+    <div class="band"><small>הגרלה</small><h1>לילה חינם בנופש בגבעה</h1><p>העברתם את המייל ל־20 חברים? נרשמים כאן ונכנסים להגרלה.</p></div>
+    <form id="f" novalidate>
+      <label for="name">שם מלא<input id="name" autocomplete="name" required></label>
+      <label for="phone">טלפון<input id="phone" type="tel" autocomplete="tel" dir="ltr" required></label>
+      <label for="email">מייל<input id="email" type="email" autocomplete="email" dir="ltr" required></label>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check" for="ok"><input id="ok" type="checkbox">העברתי את המייל ל־20 חברים ובני משפחה לפחות</label>
+      <button type="submit" id="btn">הרשמה להגרלה</button>
+      <p class="msg" id="msg" hidden></p>
+    </form>
+    <div class="done" id="done" hidden><h2>נרשמתם!</h2><p>אתם בהגרלה על לילה חינם. בהצלחה!<br>בינתיים אפשר <a href="./">להציץ בוילה</a>.</p></div>
+  </div>
+  <p class="fine">הפרס: לילה אחד באמצע השבוע (ימים א׳–ה׳), בתיאום מראש, לא כולל חגים ובין הזמנים. הזוכה יקבל הודעה בטלפון או במייל. נופש בגבעה · 053-574-8214</p>
+</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycby9xXmSdyGetoaYlbDhapYe7_HLG4BdeBQR-3Oc_me1DkjSG19IENjesDjdZa8g1mea/exec';
+const $=id=>document.getElementById(id);
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
+  if(!name||!phone)return say('נא למלא שם וטלפון.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('נא למלא כתובת מייל תקינה.');
+  if(!$('ok').checked)return say('נא לסמן שהעברתם את המייל ל־20 חברים.');
+  $('btn').disabled=true;say('שולח…');
+  const q=new URLSearchParams({raffle:'1',name,phone,email,website:$('website').value});
+  try{
+    const r=await fetch(API+'?'+q.toString());const d=await r.json();
+    if(d&&d.ok){$('f').hidden=true;$('done').hidden=false;if(d.dup)$('done').querySelector('p').insertAdjacentHTML('afterbegin','כבר נרשמתם קודם, ואתם בהגרלה.<br>');}
+    else{say('משהו לא תקין בפרטים. בדקו ונסו שוב.');$('btn').disabled=false}
+  }catch(err){say('לא הצלחנו לשלוח כרגע. נסו שוב בעוד רגע.');$('btn').disabled=false}
+});
+</script>
+</body>
+</html>
