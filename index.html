@@ -205,7 +205,8 @@ section{padding-block:clamp(64px,9vw,120px)}
 .rv .stars{color:var(--brass);letter-spacing:3px;font-size:15px}
 .rv footer{display:flex;justify-content:space-between;gap:10px;color:var(--ink-2);font-size:14px;margin-top:auto}
 .rv-empty{color:var(--ink-2)}
-.rv-form{margin-top:30px;background:var(--paper);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 2fr auto;gap:14px;align-items:end}
+.rv-ask{font-size:40px;margin:46px 0 14px}
+.rv-form{margin-top:0;background:var(--paper);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 2fr auto;gap:14px;align-items:end}
 @media (max-width:760px){.rv-form{grid-template-columns:1fr}}
 .starpick{display:flex;gap:2px;direction:ltr;justify-content:flex-end}
 .starpick button{border:0;background:none;cursor:pointer;font-size:26px;color:var(--line);padding:0 2px;line-height:1}
@@ -464,9 +465,9 @@ footer.site .seal-foot svg{width:120px;height:120px;display:block}
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">ביקורות</div><h2>אורחים מספרים</h2></div>
-      <p>הייתם אצלנו? נשמח לשמוע איך היה.</p>
     </div>
     <div class="rv-grid" id="rvGrid"></div>
+    <h3 class="rv-ask">הייתם אצלנו? נשמח לשמוע איך היה.</h3>
     <form class="rv-form" id="rvForm" novalidate>
       <label for="rvName">שם<input id="rvName" maxlength="40" placeholder="למשל: משפחת לוי" required></label>
       <label for="rvText">איך היה?<textarea id="rvText" rows="1" maxlength="400" placeholder="כמה מילים על השהות" required></textarea></label>
