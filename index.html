@@ -25,7 +25,7 @@
   --brass:#9C7A3C; --brass-soft:#E9DFC9; --night:#141C17; --night-ink:#ECE7DC; --night-2:#A9B1A8;
   --display:"Karantina","Assistant",system-ui,sans-serif;
   --body:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;
-  --gut-l:max(clamp(16px,3vw,56px),env(safe-area-inset-left,0px)); --gut-r:max(clamp(16px,3vw,56px),env(safe-area-inset-right,0px));
+  --gut-l:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --stone:#121813; --paper:#18201A; --ink:#ECE7DC; --ink-2:#A9B1A8; --line:#2C362F;
@@ -36,7 +36,7 @@
 
 *{box-sizing:border-box}
 body{background:var(--stone);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:none;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.92;margin:0;text-wrap:balance;letter-spacing:.01em}
 h2{font-size:clamp(52px,8vw,92px)}
 p{margin:0}
@@ -109,7 +109,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .rooms button:hover{background:var(--paper)}
 .rooms button[aria-selected="true"]{background:var(--ink);color:var(--stone)}
 .rooms button:focus-visible{outline:2px solid var(--brass)}
-.stage{position:relative;border-radius:22px;overflow:hidden;background:var(--night);aspect-ratio:16/9;max-height:760px;width:100%}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:var(--night);aspect-ratio:16/10;max-height:640px;width:100%}
 .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;cursor:zoom-in}
 .stage>img.on{opacity:1;z-index:1}
 .stage .cap{position:absolute;z-index:2;top:16px;inset-inline-start:16px;background:rgba(15,20,17,.6);color:#F4F1EA;padding:7px 14px;border-radius:999px;font-size:14px;backdrop-filter:blur(6px)}
