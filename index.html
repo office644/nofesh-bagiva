@@ -159,11 +159,19 @@ section{padding-block:clamp(64px,9vw,120px)}
 @media (max-width:760px){.tiers{grid-template-columns:1fr}}
 
 /* location */
-.loc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px)}
-.places{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column}
-.places li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.places li span:last-child{color:var(--ink-2);font-size:15px;text-align:end}
-@media (max-width:820px){.loc .wrap{grid-template-columns:1fr}}
+.attr-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,auto);gap:16px}
+.attr{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.attr img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.attr.big{grid-column:span 2;grid-row:span 2}
+.attr.big img{aspect-ratio:auto;flex:1;min-height:260px}
+.attr figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.attr h3{font-size:36px}
+.attr p{color:var(--ink-2);font-size:15px}
+.attr small{font-size:11px;color:var(--ink-2);opacity:.8}
+.attr small a{text-decoration:none}
+.attr-note{margin-top:22px;color:var(--ink-2);font-size:15px}
+@media (max-width:960px){.attr-grid{grid-template-columns:1fr 1fr}.attr.big{grid-row:auto}.attr.big img{aspect-ratio:16/10;min-height:0;flex:none}}
+@media (max-width:520px){.attr-grid{grid-template-columns:1fr}.attr.big{grid-column:auto}}
 
 /* reviews */
 .reviews{background:var(--brass-soft)}
@@ -374,17 +382,18 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 
 <section class="loc" id="location">
   <div class="wrap">
-    <div>
-      <div class="eyebrow">מיקום</div>
-      <h2>אשקלון, שכונה שקטה</h2>
-      <p style="color:var(--ink-2);margin-top:18px;max-width:42ch">דקות מהים ומהטיילת. בתחבורה ציבורית: קו 2 מהתחנה המרכזית באשקלון.</p>
+    <div class="head">
+      <div><div class="eyebrow">מה יש באזור</div><h2>ים, עתיקות ושקיעות</h2></div>
+      <p>אשקלון היא עיר חוף. הנה כמה מקומות שכדאי להכיר, כולם במרחק נסיעה קצרה מהוילה.</p>
     </div>
-    <ul class="places">
-      <li><span>גן לאומי תל אשקלון</span><span>עתיקות וחוף</span></li>
-      <li><span>טיילת וחופי אשקלון</span><span>ים ושקיעות</span></li>
-      <li><span>אגם ניצנים</span><span>אטרקציות מים למשפחות</span></li>
-      <li><span>בתי כנסת ומקווה</span><span>בסביבה הקרובה</span></li>
-    </ul>
+    <div class="attr-grid">
+      <figure class="attr big"><img src="img/attr-beach.jpg" alt="חופי אשקלון ושוברי הגלים ממבט אוויר" loading="lazy"><figcaption><h3>חופי אשקלון</h3><p>חופים רחבים ומפרצים רגועים בין שוברי הגלים, מתאימים גם לילדים.</p><small><a href="https://commons.wikimedia.org/wiki/File:92288_ashkelon_beach_breakwaters_PikiWiki_Israel.jpg" target="_blank" rel="noopener">צילום: דוידי ורדי · CC BY 2.5</a></small></figcaption></figure>
+      <figure class="attr"><img src="img/attr-park.jpg" alt="קשת עתיקה מול הים בגן הלאומי אשקלון" loading="lazy"><figcaption><h3>גן לאומי אשקלון</h3><p>עתיקות על צוק מול הים, מדשאות גדולות ופינות פיקניק.</p><small><a href="https://commons.wikimedia.org/wiki/File:Ashkelon_National_Park_(5616112114).jpg" target="_blank" rel="noopener">צילום: israeltourism · CC BY 2.0</a></small></figcaption></figure>
+      <figure class="attr"><img src="img/attr-gate.jpg" alt="השער הכנעני בגן הלאומי אשקלון" loading="lazy"><figcaption><h3>השער הכנעני</h3><p>שער עיר בן כ־3,800 שנה, מהשערים המקושתים העתיקים בעולם.</p><small><a href="https://commons.wikimedia.org/wiki/File:Ashkelon_–_The_Canaanite_city_gate_and_ramparts.jpg" target="_blank" rel="noopener">צילום: Aaadir · CC0</a></small></figcaption></figure>
+      <figure class="attr"><img src="img/attr-marina.jpg" alt="מרינת אשקלון עם הסירות ובתי הקפה" loading="lazy"><figcaption><h3>מרינת אשקלון</h3><p>טיילת עץ לאורך הסירות, מסעדות ובתי קפה.</p><small><a href="https://commons.wikimedia.org/wiki/File:Ashkelon_Marina_(2).jpg" target="_blank" rel="noopener">צילום: Avi1111 · CC BY-SA 4.0</a></small></figcaption></figure>
+      <figure class="attr"><img src="img/attr-promenade.jpg" alt="טיילת אשקלון בשקיעה" loading="lazy"><figcaption><h3>טיילת החוף</h3><p>מסלול הליכה ורכיבה לאורך הים. הכי יפה בשקיעה.</p><small><a href="https://commons.wikimedia.org/wiki/File:96919_ashkelon_promenade_PikiWiki_Israel.jpg" target="_blank" rel="noopener">צילום: ישראל זלר · CC BY 2.5</a></small></figcaption></figure>
+    </div>
+    <p class="attr-note">בתי כנסת ומקווה בסביבה הקרובה · בתחבורה ציבורית: קו 2 מהתחנה המרכזית באשקלון</p>
   </div>
 </section>
 
