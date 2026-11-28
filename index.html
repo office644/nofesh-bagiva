@@ -502,7 +502,7 @@ const PHOTOS=[
  {f:'shabbat-table',c:'in',a:'שולחן האוכל'},
  {f:'yard-lounge',c:'out',a:'פינת ישיבה בחצר'},
  {f:'room-6',c:'rooms',a:'חדר שינה עם תאורה נסתרת'},
- {f:'dining',c:'in',a:'שולחן אוכל ל־12 ומטבח',w:1},
+ {f:'dining',c:'in',a:'שולחן האוכל והמטבח',w:1},
  {f:'yard-bar',c:'out',a:'שולחן בר על הדשא'},
  {f:'yard-pingpong',c:'out',a:'פינג־פונג בחצר'},
  {f:'entry',c:'in',a:'כניסה עם מראה מוארת'},
@@ -522,7 +522,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ROOMS=[
  {n:'החצר',s:'300 מ״ר',c:'out'},
- {n:'הסלון ופינת האוכל',s:'שולחן ל־12',c:'in'},
+ {n:'הסלון ופינת האוכל',s:'',c:'in'},
  {n:'חדרי השינה',s:'5 חדרים',c:'rooms'},
 ];
 let shown=PHOTOS,cur=0,roomIdx=0,stImgs=[];
