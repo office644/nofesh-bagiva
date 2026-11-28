@@ -630,16 +630,18 @@ const REVIEWS=[
 ];
 $('#rvGrid').innerHTML=REVIEWS.map(r=>`<article class="rv"><div class="stars">${'★'.repeat(r.stars)}</div><q>${esc(r.text)}</q><footer><span>${esc(r.name)}</span><span>${esc(r.src)}</span></footer></article>`).join('');
 const openWa=txt=>{const u=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;const w=window.open(u,'_blank','noopener');if(!w)location.href=u;return u};
-const REVIEWS_API=''; // Apps Script web-app URL (set after deploy)
+const REVIEWS_API='https://script.google.com/macros/s/AKfycby9xXmSdyGetoaYlbDhapYe7_HLG4BdeBQR-3Oc_me1DkjSG19IENjesDjdZa8g1mea/exec';
+let apiReady=false; // turns on only once the review service answers
 const drawReviews=list=>{$('#rvGrid').innerHTML=list.map(r=>`<article class="rv"><div class="stars">${'★'.repeat(Math.max(1,Math.min(5,+r.stars||5)))}</div><q>${esc(r.text)}</q><footer><span>${esc(r.name)}</span><span>${esc(r.src||'')}</span></footer></article>`).join('')};
-if(REVIEWS_API){fetch(REVIEWS_API+'?reviews=1').then(r=>r.json()).then(d=>{if(d&&d.ok&&d.reviews&&d.reviews.length)drawReviews(d.reviews)}).catch(()=>{})}
+const loadReviews=()=>REVIEWS_API&&fetch(REVIEWS_API+'?reviews=1').then(r=>r.json()).then(d=>{if(d&&d.ok){apiReady=true;if(d.reviews&&d.reviews.length)drawReviews(d.reviews)}}).catch(()=>{});
+loadReviews();
 $('#rvForm').addEventListener('submit',async e=>{
   e.preventDefault();const st=$('#rvStatus');
   const name=$('#rvName').value.trim(),text=$('#rvText').value.trim();
   if(!name||!text)return status(st,'נא למלא שם וכמה מילים.');
-  if(REVIEWS_API){
+  if(apiReady){
     try{await fetch(REVIEWS_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,text,stars})});
-      $('#rvText').value='';return status(st,'תודה רבה! הביקורת התקבלה ותופיע באתר אחרי אישור.');}
+      $('#rvText').value='';$('#rvName').value='';status(st,'תודה רבה! הביקורת פורסמה.');setTimeout(loadReviews,1500);return;}
     catch{return status(st,'לא הצלחנו לשלוח כרגע. נסו שוב בעוד רגע.')}
   }
   openWa(`ביקורת על נופש בגבעה ${'★'.repeat(stars)}\n${text}\n— ${name}`);
