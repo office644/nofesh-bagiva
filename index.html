@@ -397,11 +397,6 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
       <figure class="attr"><img src="img/attr-marina.jpg" alt="מרינת אשקלון עם הסירות ובתי הקפה" loading="lazy"><figcaption><h3>מרינת אשקלון</h3><p>טיילת עץ לאורך הסירות, מסעדות ובתי קפה.</p><small><a href="https://commons.wikimedia.org/wiki/File:Ashkelon_Marina_(2).jpg" target="_blank" rel="noopener">צילום: Avi1111 · CC BY-SA 4.0</a></small></figcaption></figure>
       <figure class="attr"><img src="img/attr-promenade.jpg" alt="טיילת אשקלון בשקיעה" loading="lazy"><figcaption><h3>טיילת החוף</h3><p>מסלול הליכה ורכיבה לאורך הים. הכי יפה בשקיעה.</p><small><a href="https://commons.wikimedia.org/wiki/File:96919_ashkelon_promenade_PikiWiki_Israel.jpg" target="_blank" rel="noopener">צילום: ישראל זלר · CC BY 2.5</a></small></figcaption></figure>
     </div>
-    <div class="attr-grid region">
-      <figure class="attr"><img src="img/attr-guvrin.jpg" alt="מערת פעמון בגן הלאומי בית גוברין" loading="lazy"><figcaption><span class="drive">כ־40 דקות</span><h3>בית גוברין־מרשה</h3><p>מערות הפעמון הענקיות, מסלולים מוצלים ומערות מסתור. בילוי מושלם לכל המשפחה.</p><small><a href="https://commons.wikimedia.org/wiki/File:Bell_caves_in_Beit_Guvrin_Israel.jpg" target="_blank" rel="noopener">צילום: Rs1985rs · CC BY-SA 3.0</a></small></figcaption></figure>
-      <figure class="attr"><img src="img/attr-ashdodyam.jpg" alt="פארק אשדוד ים לקראת שקיעה" loading="lazy"><figcaption><span class="drive">כ־25 דקות</span><h3>פארק אשדוד ים</h3><p>אגם, מדשאות ומתקנים לילדים מול הים. נעים במיוחד לפנות ערב.</p><small><a href="https://commons.wikimedia.org/wiki/File:מרכז_פארק_אשדוד-ים,_לקראת_שקיעה,_יולי_2024_05.jpg" target="_blank" rel="noopener">צילום: מקף־עברי · CC BY-SA 4.0</a></small></figcaption></figure>
-      <figure class="attr"><img src="img/attr-yadmordechai.jpg" alt="מוזיאון יד מרדכי" loading="lazy"><figcaption><span class="drive">כ־15 דקות</span><h3>יד מרדכי</h3><p>מוזיאון ואתר הקרב מתש״ח, וחנות הדבש של הקיבוץ.</p><small><a href="https://commons.wikimedia.org/wiki/File:Yad-Mordechai-museum-1.jpg" target="_blank" rel="noopener">צילום: Bukvoed · CC BY 2.5</a></small></figcaption></figure>
-    </div>
     <p class="attr-note">בתי כנסת ומקווה בסביבה הקרובה · בתחבורה ציבורית: קו 2 מהתחנה המרכזית באשקלון</p>
   </div>
 </section>
@@ -437,6 +432,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
         <div class="phone-row">
           <a class="btn btn-main" href="https://wa.me/972535748214" target="_blank" rel="noopener">וואטסאפ</a>
           <button class="btn btn-ghost" type="button" id="copyPhone">העתקת המספר</button>
+          <button class="btn btn-ghost" type="button" id="shareWa">שלחו לחברים בוואטסאפ</button>
         </div>
       </div>
     </div>
@@ -528,6 +524,17 @@ $('#soundBtn').onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play
 
 // copy phone
 $('#copyPhone').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('0535748214');b.textContent='הועתק';}catch{const r=document.createRange();r.selectNodeContents($('#phoneNum'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='סמנו והעתיקו';}setTimeout(()=>b.textContent='העתקת המספר',2200)};
+
+
+// share with friends
+document.getElementById('shareWa').onclick=()=>{
+  let url='https://office644.github.io/nofesh-bagiva/';
+  try{ if(/^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.href)) url=location.href.split('#')[0]; }catch{}
+  const txt=`מצאתי וילת נופש יוקרתית באשקלון, נופש בגבעה. 5 חדרי שינה, חצר עם ג׳קוזי ומאובזרת לשבת:
+${url}`;
+  const u='https://wa.me/?text='+encodeURIComponent(txt);
+  const w=window.open(u,'_blank','noopener'); if(!w) location.href=u;
+};
 
 // stars
 let stars=5;
