@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://office644.github.io/nofesh-bagiva/sitemap.xml
