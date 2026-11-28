@@ -487,8 +487,8 @@ footer.site .seal-foot svg{width:120px;height:120px;display:block}
   <div class="sheet" id="rvSheet" hidden role="dialog" aria-modal="true" aria-labelledby="rvAsk">
     <form class="rv-form" id="rvForm" novalidate>
       <h3 id="rvAsk">הייתם אצלנו? נשמח לשמוע איך היה.</h3>
-      <label for="rvName">שם<input id="rvName" maxlength="40" placeholder="למשל: משפחת לוי" required></label>
-      <label for="rvText">איך היה?<textarea id="rvText" rows="3" maxlength="600" placeholder="כמה מילים על השהות" required></textarea></label>
+      <label for="rvName">שם<input id="rvName" maxlength="40" required></label>
+      <label for="rvText">איך היה?<textarea id="rvText" rows="3" maxlength="600" required></textarea></label>
       <div class="starpick" id="starPick" aria-label="דירוג"></div>
       <div class="sheet-actions"><button class="btn btn-main" type="submit">פרסום ביקורת</button><button class="btn btn-ghost" type="button" id="rvClose">סגירה</button></div>
       <p class="status" id="rvStatus" hidden></p>
@@ -518,11 +518,11 @@ footer.site .seal-foot svg{width:120px;height:120px;display:block}
       <label for="qFrom">מתאריך<input id="qFrom" type="date"></label>
       <label for="qTo">עד תאריך<input id="qTo" type="date"></label>
       <div class="row3">
-        <label for="qAdults">מבוגרים<input id="qAdults" type="number" min="1" max="15" value="10"></label>
-        <label for="qKids">ילדים<input id="qKids" type="number" min="0" max="15" value="4"></label>
+        <label for="qAdults">מבוגרים<input id="qAdults" type="number" min="1" max="15"></label>
+        <label for="qKids">ילדים<input id="qKids" type="number" min="0" max="15"></label>
         <label for="qType">סוג שהות<select id="qType"><option>שבת</option><option>אמצע שבוע</option><option>גיבוש עובדים / יום כיף</option><option>חג</option><option>שבת חתן / שמחה</option><option>אחר</option></select></label>
       </div>
-      <label class="full" for="qNote">הערות<textarea id="qNote" rows="3" placeholder="כל מה שחשוב לנו לדעת"></textarea></label>
+      <label class="full" for="qNote">הערות<textarea id="qNote" rows="3"></textarea></label>
       <div class="inq-actions">
         <button class="btn btn-main" type="submit" style="background:var(--ink);color:var(--stone)">שליחה בוואטסאפ</button>
         <span class="status" id="inqStatus" hidden></span>
