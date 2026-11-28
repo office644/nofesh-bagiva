@@ -6,7 +6,7 @@
 <meta name="description" content="וילה פרטית באשקלון ל־15 נופשים: 5 חדרי שינה, חצר 300 מ״ר עם ג׳קוזי ספא, מאובזרת לשבת. לשבתות, נופש באמצע שבוע, גיבוש עובדים ושמחות.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="נופש בגבעה · וילה פרטית באשקלון">
-<meta property="og:description" content="5 חדרי שינה, חצר 300 מ״ר עם ג׳קוזי ספא, עד 15 נופשים. לשבתות, גיבוש עובדים ושמחות.">
+<meta property="og:description" content="וילה נקייה במיוחד: 5 חדרי שינה, חצר 300 מ״ר עם ג׳קוזי ספא, עד 15 נופשים. לשבתות, גיבוש עובדים ושמחות.">
 <meta property="og:image" content="https://office644.github.io/nofesh-bagiva/img/og.jpg">
 <meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#1C2620">
@@ -89,6 +89,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 section{padding-block:clamp(64px,9vw,120px)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
 .head p{max-width:46ch;color:var(--ink-2)}
+
+/* clean */
+.clean .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,70px);align-items:center}
+.clean-text{min-width:0}
+.clean-text p{color:var(--ink-2);margin-top:18px;max-width:48ch;font-size:18px}
+.clean img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px 200px 18px 18px;display:block}
+.clean-points{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.clean-points li{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+@media (max-width:820px){.clean .wrap{grid-template-columns:1fr}.clean img{max-width:380px}}
+#gallery{padding-top:0}
 
 /* gallery */
 .tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);padding:5px;border-radius:999px}
@@ -237,7 +247,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     <div class="hero-text">
       <div class="eyebrow reveal">וילה פרטית למשפחות וקבוצות · אשקלון</div>
       <h1 class="reveal d2"><span>נופש</span><span>בגבעה</span></h1>
-      <p class="lede reveal d3">חמישה חדרי שינה, סלון גדול וחצר של 300 מ״ר עם ג׳קוזי ספא. לשבת משפחתית, לנופש באמצע השבוע, לגיבוש צוות או לשמחה קטנה. בית שלם רק לכם, בשכונה שקטה באשקלון.</p>
+      <p class="lede reveal d3">חמישה חדרי שינה, סלון גדול וחצר של 300 מ״ר עם ג׳קוזי ספא. לשבת משפחתית, לנופש באמצע השבוע, לגיבוש צוות או לשמחה קטנה. בית שלם רק לכם, נקי במיוחד, בשכונה שקטה באשקלון.</p>
       <div class="hero-cta reveal d3">
         <a class="btn btn-main" href="#contact">השארת פנייה</a>
         <a class="btn btn-ghost" href="#gallery">לסיור בתמונות</a>
@@ -262,6 +272,18 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     <div class="fact"><strong>4</strong><span>חדרים עם מיטות יהודיות</span></div>
   </div>
 </div>
+
+<section class="clean" id="clean">
+  <div class="wrap">
+    <div class="clean-text">
+      <div class="eyebrow">ניקיון</div>
+      <h2>נקי. באמת נקי.</h2>
+      <p>כל שהות מתחילה בבית מבריק: ניקיון יסודי לפני כל כניסה, מצעים ומגבות טריים, מטבח מוכן לבישול ותשומת לב לפרטים הקטנים. זה גם הדבר שאורחים מציינים אצלנו הכי הרבה.</p>
+      <ul class="clean-points"><li>ניקיון יסודי לפני כל אורח</li><li>מצעים ומגבות טריים</li><li>ערכת רחצה לכל אורח</li></ul>
+    </div>
+    <img src="img/room-6.jpg" alt="חדר שינה מסודר עם מצעים לבנים" loading="lazy">
+  </div>
+</section>
 
 <section id="gallery">
   <div class="wrap">
