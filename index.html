@@ -681,12 +681,21 @@ $('#rvForm').addEventListener('submit',async e=>{
   openWa(`ביקורת על נופש בגבעה ${'★'.repeat(stars)}\n${text}\n— ${name}`);
   status(st,'תודה! הביקורת נשלחה אלינו בוואטסאפ ותעלה לאתר בקרוב.');
 });
-$('#inqForm').addEventListener('submit',e=>{
+$('#inqForm').addEventListener('submit',async e=>{
   e.preventDefault();const st=$('#inqStatus');
-  const d={name:$('#qName').value.trim(),phone:$('#qPhone').value.trim(),from:$('#qFrom').value,to:$('#qTo').value,adults:+$('#qAdults').value||0,kids:+$('#qKids').value||0,type:$('#qType').value,note:$('#qNote').value.trim()};
+  const d={name:$('#qName').value.trim(),phone:$('#qPhone').value.trim(),from:$('#qFrom').value,to:$('#qTo').value,adults:$('#qAdults').value||'',kids:$('#qKids').value||'',type:$('#qType').value,note:$('#qNote').value.trim()};
   if(!d.name||!d.phone)return status(st,'נא למלא שם וטלפון.');
-  const u=openWa(waText(d));
-  st.hidden=false;st.innerHTML=`נפתח וואטסאפ עם הפנייה, רק ללחוץ "שליחה". לא נפתח? <a href="${u}" target="_blank" rel="noopener">לחצו כאן</a>`;
+  const wa=`https://wa.me/${WA}?text=${encodeURIComponent(waText(d))}`;
+  const btn=e.submitter||$('#inqForm button[type=submit]');if(btn)btn.disabled=true;status(st,'שולח…');
+  let saved=false;
+  try{const r=await fetch(REVIEWS_API+'?'+new URLSearchParams({inquiry:'1',...d}).toString());const j=await r.json();saved=!!(j&&j.ok)}catch{}
+  if(btn)btn.disabled=false;st.hidden=false;
+  if(saved){
+    st.innerHTML=`הפנייה התקבלה, נחזור אליכם בהקדם. <a href="${wa}" target="_blank" rel="noopener">רוצים לשלוח גם בוואטסאפ?</a>`;
+    $('#inqForm').querySelectorAll('input,textarea').forEach(x=>{if(x.type!=='date'&&x.type!=='number')x.value=''});
+  }else{
+    st.innerHTML=`לא הצלחנו לשמור את הפנייה. אפשר <a href="${wa}" target="_blank" rel="noopener">לשלוח בוואטסאפ</a> או להתקשר: 052-581-8466`;
+  }
 });
 
 // ---- motion ----
