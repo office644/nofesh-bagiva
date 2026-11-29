@@ -44,13 +44,13 @@ button:disabled{opacity:.6;cursor:default}
   <div class="logo"><a href="./"><img src="brand/logo-dark-text-transparent.png" alt="נופש בגבעה · נופש ברמה אחרת"></a></div>
   <div class="card">
     <img class="hero" src="img/yard-wide.jpg" alt="החצר של נופש בגבעה בערב">
-    <div class="band"><small>הגרלה</small><h1>לילה חינם בנופש בגבעה</h1><p>העברתם את המייל ל־20 חברים? נרשמים כאן ונכנסים להגרלה.<br>ההגרלה תתקיים בב׳ בשבט תשפ״ז.</p></div>
+    <div class="band"><small>הגרלה</small><h1>לילה חינם בנופש בגבעה</h1><p>העברתם את המייל ל־10 חברים? נרשמים כאן ונכנסים להגרלה.<br>ההגרלה תתקיים בב׳ בשבט תשפ״ז.</p></div>
     <form id="f" novalidate>
       <label for="name">שם מלא<input id="name" autocomplete="name" required></label>
       <label for="phone">טלפון<input id="phone" type="tel" autocomplete="tel" dir="ltr" required></label>
       <label for="email">מייל<input id="email" type="email" autocomplete="email" dir="ltr" required></label>
       <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check" for="ok"><input id="ok" type="checkbox">העברתי את המייל ל־20 חברים ובני משפחה לפחות</label>
+      <label class="check" for="ok"><input id="ok" type="checkbox">העברתי את המייל ל־10 חברים ובני משפחה לפחות</label>
       <button type="submit" id="btn">הרשמה להגרלה</button>
       <p class="msg" id="msg" hidden></p>
     </form>
@@ -67,7 +67,7 @@ $('f').addEventListener('submit',async e=>{
   const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim();
   if(!name||!phone)return say('נא למלא שם וטלפון.');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('נא למלא כתובת מייל תקינה.');
-  if(!$('ok').checked)return say('נא לסמן שהעברתם את המייל ל־20 חברים.');
+  if(!$('ok').checked)return say('נא לסמן שהעברתם את המייל ל־10 חברים.');
   $('btn').disabled=true;say('שולח…');
   const q=new URLSearchParams({raffle:'1',name,phone,email,website:$('website').value});
   try{
