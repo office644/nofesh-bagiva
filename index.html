@@ -763,10 +763,12 @@ document.querySelectorAll('.tier').forEach(c=>{
   const ua=navigator.userAgent;let v='na';
   try{v=localStorage.getItem('nbv');if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem('nbv',v)}}catch(e){}
   const device=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobi/i.test(ua))?'טאבלט':/Mobi|iPhone|Android/i.test(ua)?'טלפון':'מחשב';
-  const os=/iPhone|iPad|Mac OS/i.test(ua)?(/iPhone|iPad/i.test(ua)?'iOS':'Mac'):/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':'אחר';
-  const br=/Edg\//.test(ua)?'Edge':/SamsungBrowser/.test(ua)?'Samsung':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':/Firefox\//.test(ua)?'Firefox':'אחר';
+  const os=/iPhone/i.test(ua)?'אייפון':/iPad/i.test(ua)?'אייפד':/Mac OS/i.test(ua)?'מק':/Android/i.test(ua)?'אנדרואיד':/Windows/i.test(ua)?'ווינדוס':'אחר';
+  const br=/Edg\//.test(ua)?'אדג׳':/SamsungBrowser/.test(ua)?'סמסונג':/Chrome\//.test(ua)?'כרום':/Safari\//.test(ua)?'ספארי':/Firefox\//.test(ua)?'פיירפוקס':'אחר';
   let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
   if(ref===location.hostname)ref='';
+  const SRC=[['google','גוגל'],['whatsapp','וואטסאפ'],['wa.me','וואטסאפ'],['facebook','פייסבוק'],['instagram','אינסטגרם'],['cochav-hanofesh','כוכב הנופש'],['telechofesh','טלחופש'],['mail.','מייל'],['bing','בינג']];
+  if(ref){const m=SRC.find(s=>ref.includes(s[0]));ref=m?m[1]:'אתר אחר'}
   const page=(location.pathname.split('/').pop()||'').replace('.html','')||'בית';
   const q=new URLSearchParams({hit:'1',page:page==='index'?'בית':page==='raffle'?'הגרלה':page,device,os,br,ref,v});
   fetch('https://script.google.com/macros/s/AKfycby9xXmSdyGetoaYlbDhapYe7_HLG4BdeBQR-3Oc_me1DkjSG19IENjesDjdZa8g1mea/exec?'+q,{mode:'no-cors',keepalive:true}).catch(()=>{});
