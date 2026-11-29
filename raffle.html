@@ -82,7 +82,7 @@ $('f').addEventListener('submit',async e=>{
 (()=>{try{
   if(navigator.webdriver)return;
   const ua=navigator.userAgent;let v='na';
-  try{v=localStorage.getItem('nbv');if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem('nbv',v)}}catch(e){}
+  try{v=localStorage.getItem('nbv');if(!v){v=String(Math.floor(1e8+Math.random()*9e8));localStorage.setItem('nbv',v)}}catch(e){}
   const device=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobi/i.test(ua))?'טאבלט':/Mobi|iPhone|Android/i.test(ua)?'טלפון':'מחשב';
   const os=/iPhone/i.test(ua)?'אייפון':/iPad/i.test(ua)?'אייפד':/Mac OS/i.test(ua)?'מק':/Android/i.test(ua)?'אנדרואיד':/Windows/i.test(ua)?'ווינדוס':'אחר';
   const br=/Edg\//.test(ua)?'אדג׳':/SamsungBrowser/.test(ua)?'סמסונג':/Chrome\//.test(ua)?'כרום':/Safari\//.test(ua)?'ספארי':/Firefox\//.test(ua)?'פיירפוקס':'אחר';
