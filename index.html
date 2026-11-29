@@ -171,13 +171,22 @@ section{padding-block:clamp(64px,9vw,120px)}
 
 /* prices */
 .prices{background:var(--paper);border-block:1px solid var(--line)}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tier{border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:6px;background:var(--stone)}
-.tier.hi{background:var(--ink);color:var(--stone);border-color:var(--ink)}
-.tier .t-name{font-weight:600}
-.tier .t-price{font-family:var(--display);font-size:78px;line-height:1;font-variant-numeric:tabular-nums}
-.tier .t-price small{font-family:var(--body);font-size:16px;opacity:.75}
+.tiers{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:center;perspective:1000px}
+.tier{position:relative;border:1px solid var(--line);border-radius:24px;padding:34px 28px;display:flex;flex-direction:column;gap:8px;background:var(--paper);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;transform-style:preserve-3d;overflow:hidden}
+.tier::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.6}
+.tier:hover{box-shadow:0 30px 50px -28px rgba(20,28,23,.5)}
+.tier.hi{background:linear-gradient(160deg,#1C2620,#0F1512);color:#ECE7DC;border:1px solid rgba(210,177,114,.55);padding:46px 32px}
+.tier.hi::before{background:linear-gradient(90deg,transparent,#D2B172,transparent);opacity:1}
+.tier.hi::after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.16) 45%,transparent 60%);background-size:250% 100%;animation:tiershine 5s ease-in-out infinite;pointer-events:none}
+@keyframes tiershine{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.tier .t-name{font-size:14px;letter-spacing:.16em;font-weight:700;color:var(--brass)}
+.tier.hi .t-name{color:#D2B172}
+.tier .t-price{font-family:var(--display);font-size:92px;line-height:.9;font-variant-numeric:tabular-nums;margin-top:8px}
+.tier.hi .t-price{font-size:118px}
+.tier .t-price small{font-family:var(--body);font-size:16px;opacity:.7}
 .tier .t-note{font-size:15px;opacity:.75}
+@media (max-width:760px){.tiers{grid-template-columns:1fr}.tier.hi{order:-1}}
+@media (prefers-reduced-motion:reduce){.tier.hi::after{animation:none}}
 .fine{margin-top:18px;color:var(--ink-2);font-size:15px}
 @media (max-width:760px){.tiers{grid-template-columns:1fr}}
 
@@ -738,6 +747,13 @@ $('#inqForm').addEventListener('submit',async e=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close()});
   new MutationObserver(()=>{const s=$('#rvStatus');if(s&&!s.hidden&&/פורסמה|נשלחה/.test(s.textContent))setTimeout(close,2200)}).observe($('#rvStatus'),{childList:true,characterData:true,subtree:true,attributes:true});
 })();
+
+// price cards tilt toward the pointer
+document.querySelectorAll('.tier').forEach(c=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});
+});
 </script>
 
 </body>
